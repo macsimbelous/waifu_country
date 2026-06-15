@@ -3583,18 +3583,12 @@ focus_tree = {
 		id = acw_focus_protectorate_ukr
 		#icon = GFX_focus_attack_soviet
 		icon = {
-			trigger = {
+			GFX_focus_attack_soviet = {
 				SOV = {
 					controls_state = 202
 				}
 			}
-			value = GFX_focus_attack_soviet
-		}
-		icon = {
-			trigger = {
-				always = yes
-			}
-			value = GFX_focus_attack_soviet
+			GFX_goal_generic_major_war = yes
 		}
 		dynamic = yes
 		prerequisite = {

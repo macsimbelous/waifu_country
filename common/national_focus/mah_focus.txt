@@ -349,16 +349,13 @@ focus_tree = {
 	focus = {
 		id = mah_focus_IRQ_found_the_state_company_for_iron_and_steel
 		icon = {
-			trigger = {
+			GFX_focus_IRQ_found_the_state_company_for_iron_and_steel_alt = {
 				OR = {
 					has_cosmetic_tag = IRQ_kurdistan_tag
 					has_cosmetic_tag = greater_kurdistan
 				}
 			}
-			value = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel_alt
-		}
-		icon = {
-			value = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+			GFX_focus_IRQ_found_the_state_company_for_iron_and_steel = yes
 		}
 		dynamic = yes
 		prerequisite = {

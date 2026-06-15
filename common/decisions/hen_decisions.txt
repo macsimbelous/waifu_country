@@ -1163,6 +1163,15 @@ hen_category_colonies = {
 			979 = {
 				wfc_is_controlled_by_root_or_puppet = yes
 			}
+			1057 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1073 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1070 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
 		}
 		ai_will_do = {
 			factor = 5
@@ -1200,6 +1209,9 @@ hen_category_colonies = {
 					transfer_state = 737
 					transfer_state = 634
 					transfer_state = 979
+					transfer_state = 1057
+					transfer_state = 1073
+					transfer_state = 1070
 					set_country_flag = wfc_change_focus_tree_flag
 					load_focus_tree = {
 						tree = wfc_puppet_focus
@@ -1262,6 +1274,42 @@ hen_category_colonies = {
 			1024 = {
 				wfc_is_controlled_by_root_or_puppet = yes
 			}
+			1047 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1048 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1049 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1050 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1051 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1052 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1053 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1054 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1055 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1056 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1058 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1059 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
 		}
 		ai_will_do = {
 			factor = 5
@@ -1307,9 +1355,26 @@ hen_category_colonies = {
 					transfer_state = 1022
 					transfer_state = 1023
 					transfer_state = 1024
+					transfer_state = 1047
+					transfer_state = 1048
+					transfer_state = 1049
+					transfer_state = 1050
+					transfer_state = 1051
+					transfer_state = 1052
+					transfer_state = 1053
+					transfer_state = 1054
+					transfer_state = 1055
+					transfer_state = 1056
+					transfer_state = 1058
+					transfer_state = 1059
 					add_state_core = 333
 					add_state_core = 1023
 					add_state_core = 1024
+					add_state_core = 1055
+					add_state_core = 1056
+					add_state_core = 1059
+					add_state_core = 1052
+					add_state_core = 1054
 					set_country_flag = wfc_change_focus_tree_flag
 					load_focus_tree = {
 						tree = wfc_puppet_focus
@@ -1348,6 +1413,24 @@ hen_category_colonies = {
 			1021 = {
 				wfc_is_controlled_by_root_or_puppet = yes
 			}
+			1060 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1061 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1062 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1063 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1064 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1065 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
 		}
 		ai_will_do = {
 			factor = 5
@@ -1384,6 +1467,12 @@ hen_category_colonies = {
 					transfer_state = 333
 					transfer_state = 336
 					transfer_state = 1021
+					transfer_state = 1060
+					transfer_state = 1061
+					transfer_state = 1062
+					transfer_state = 1063
+					transfer_state = 1064
+					transfer_state = 1065
 					set_country_flag = wfc_change_focus_tree_flag
 					load_focus_tree = {
 						tree = wfc_puppet_focus
@@ -1425,6 +1514,18 @@ hen_category_colonies = {
 			1017 = {
 				wfc_is_controlled_by_root_or_puppet = yes
 			}
+			1066 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1067 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1068 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1069 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
 		}
 		ai_will_do = {
 			factor = 5
@@ -1463,6 +1564,10 @@ hen_category_colonies = {
 					transfer_state = 741
 					transfer_state = 286
 					transfer_state = 1017
+					transfer_state = 1066
+					transfer_state = 1067
+					transfer_state = 1068
+					transfer_state = 1069
 					set_country_flag = wfc_change_focus_tree_flag
 					load_focus_tree = {
 						tree = wfc_puppet_focus
@@ -1507,7 +1612,13 @@ hen_category_colonies = {
 			724 = {
 				wfc_is_controlled_by_root_or_puppet = yes
 			}
-			336 = {
+			1076 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1077 = {
+				wfc_is_controlled_by_root_or_puppet = yes
+			}
+			1078 = {
 				wfc_is_controlled_by_root_or_puppet = yes
 			}
 		}
@@ -1547,8 +1658,9 @@ hen_category_colonies = {
 					transfer_state = 868
 					transfer_state = 289
 					transfer_state = 724
-					transfer_state = 336
-					add_state_core = 336
+					transfer_state = 1076
+					transfer_state = 1077
+					transfer_state = 1078
 					set_country_flag = wfc_change_focus_tree_flag
 					load_focus_tree = {
 						tree = wfc_puppet_focus

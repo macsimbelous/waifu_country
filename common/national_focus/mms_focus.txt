@@ -973,22 +973,13 @@ focus_tree = {
 	focus = {
 		id = mms_focus_AFG_kajaki_dam
 		icon = {
-			trigger = {
+			GFX_focus_AFG_helmand_river_authority = {
 				OR = {
 					has_government = democratic
 					has_government = communism
 				}
 			}
-			value = GFX_focus_AFG_helmand_river_authority
-		}
-		icon = {
-			trigger = {
-				OR = {
-					has_government = neutrality
-					has_government = fascism
-				}
-			}
-			value = GFX_focus_generic_electrification
+			GFX_focus_generic_electrification = yes
 		}
 		dynamic = yes
 		prerequisite = {
