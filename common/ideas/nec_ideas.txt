@@ -1,5 +1,251 @@
 ideas = {
 	country = {
+				# The horde itself. Slow, brainless, tireless, unkillable by attrition.
+		zi_the_horde = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = GFX_idea_zi_the_horde
+
+			modifier = {
+				# The dead do not surrender - as far as this engine allows.
+				# surrender_limit is added to BASE_SURRENDER_LIMIT (0.8) and the
+				# sum is capped at 1.0, so 1.0 here reads as: the horde only
+				# capitulates once every victory point it owns is in someone
+				# else's hands. Vanilla says "fight to the last" the same way -
+				# both sides of the Spanish Civil War carry surrender_limit = 1.
+				# It is "all of it", not "never": a horde stripped of every state
+				# still quits, and collaboration still pulls the line down
+				# (0.15 per point, floor 0.2) - zi_horde_cannot_break and the
+				# available-guards in 00_operations.txt are the answer to that.
+				#
+				# Two lines that were added here as reinforcement did the
+				# opposite, and both came out on 2026-09-13 after live games:
+				#   max_surrender_limit_offset = 1.0 is a CEILING, not a floor.
+				#     It says "this country never has to lose more than (1 -
+				#     value) to quit"; at 1.0 that is nothing, the engine floors
+				#     it at 0.2, and the horde was gone after losing a fifth of
+				#     its ground - the war screen read "will capitulate when it
+				#     has 80% or less". Vanilla gives Italy's king +0.02..0.08 of
+				#     it so Italy quits sooner.
+				#   forced_surrender_limit = -0.99 is vanilla's "capitulate now"
+				#     switch: "Accepted the Potsdam Declaration" and "Offer
+				#     Unconditional Surrender" carry -1.0, and BEL_surrender_ns
+				#     (-0.99) is what the King's surrender event puts on Belgium
+				#     for 14 days. Seven days of war and the horde capitulated.
+				# The order of the lines in this block never mattered, and
+				# nothing here was ever swallowed: the numbers were wrong.
+				surrender_limit = 1.0
+
+				# No operatives, no operations. The country rule
+				# contributes_operatives = no only stops it lending them to a
+				# faction - it was still recruiting its own and running them into
+				# other people's ministries. operative_slot is the capacity
+				# itself, and below zero there is nowhere to put anyone. It does
+				# not stop the agency: the AI founds one regardless, because the
+				# horde is a major at war and an agency is paid for in factories,
+				# not political power. Open in HANDOVER section 6.
+				operative_slot = -99
+
+
+				# encryption and decryption are the pre-La Resistance intel
+				# modifiers: how much of a country's units and focus progress the
+				# other side sees, per the comment on
+				# ENCRYPTION_DECRYPTION_INTEL_FACTORS in 00_defines.lua. They do
+				# not touch the cipher bar, whatever an earlier comment here said.
+				# Kept: nobody learns much about the horde, and the horde learns
+				# nothing about anyone.
+				encryption = 100
+				decryption = -100
+
+				# It never runs, it never stops. This was -0.35, which on top of
+				# a 0.4 sub-unit speed put the horde at 43% of infantry pace -
+				# slow enough that the front never actually moved and every
+				# state changed hands by infection instead of by fighting.
+				army_speed_factor = -0.90
+				# Organisation is the whole point: a division only falls back
+				# when its organisation runs out, and the dead have no reason
+				# to fall back. Maxed out, plus fast regain, they hold ground
+				# until they are physically destroyed.
+				army_org_factor = 0.25
+				# Organisation regain. With max_organisation at 999 a division that
+				# takes a beating would otherwise spend months climbing back, which
+				# reads as the horde standing still after every fight. Outside a
+				# fight only: the engine never regains organisation inside a
+				# combat (vanilla tooltip NO_ORG_GAIN_IN_COMBAT), no define or
+				# modifier turns that on, and set_unit_organization is
+				# current * value with value 0..1, so it cannot top up either.
+				army_morale_factor = 4.00
+				# (2026-09-14: org_damage_multiplier / str_damage_multiplier - the
+				# levers vanilla's Last Stand uses - sat here for a morning and
+				# came out the same day. The author wants the dead to take their
+				# losses in full; what he asked for instead is the second-stage
+				# refill, Impossible only: the dynamic modifier zi_horde_stage2_refill
+				# at the end of common/dynamic_modifiers/zombie_dynamic_modifiers.txt.)
+
+				# Supply, weather and attrition mean nothing to the dead - as
+				# close to nothing as the engine will go, which stops short of
+				# zero. NDefines.NMilitary.MIN_SUPPLY_CONSUMPTION = 0.05 is a
+				# floor applied to every division after all modifiers, so
+				# supply_consumption_factor = -1.0 takes a twenty-battalion
+				# horde from 0.40 down to 0.05 and no further. The horde has a
+				# supply need it can never meet: its ground has no working hub,
+				# no railway to the capital and no trains to run one, so it is
+				# off supply from the day it is founded. The three lines under
+				# this comment are the cover for that, and the cover has to
+				# hold for the whole campaign.
+				#
+				# no_supply_grace is measured in hours. 9999 of them plus the
+				# engine's own SUPPLY_GRACE of 72 comes to 10,071 - 419 days,
+				# which from the November 1937 outbreak expired in January
+				# 1939, four months before the war this mod is about. Every
+				# horde division spent the rest of the game at the full
+				# out-of-supply penalty: organisation held to SUPPLY_ORG_MAX_CAP,
+				# 0.35 of its own maximum, and no replacement men or equipment
+				# reaching it - which is the short strength bar players report.
+				# 200,000 hours is 22 years past the outbreak and expires in no
+				# game anybody is going to play.
+				supply_consumption_factor = -1.0
+				out_of_supply_factor = -1.0
+				attrition = -1.0
+				no_supply_grace = 200000
+
+				# out_of_supply_factor covers half of the penalty. The base
+				# game's own localisation calls it "Non-Combat Out of Supply
+				# Penalties", and the combat half sits on a separate lever:
+				# COMBAT_SUPPLY_LACK_ATTACKER_DEFEND alone is -65% defence for
+				# an unsupplied attacker, which describes the horde on every
+				# tile it takes. This is the modifier for that half, and
+				# zi_claim_the_world makes every state on the map a ZOM core,
+				# so it reaches everywhere the horde fights. -0.99 and not
+				# -1.0, for the reason given further down.
+				supply_combat_penalties_on_core_factor = -0.99
+
+				winter_attrition_factor = -0.99
+				heat_attrition_factor = -0.99
+
+				# There is nothing in the zone for an intelligence service to
+				# work with: no government to hide from, nobody to recruit, and
+				# nothing that can be persuaded to talk. An operative sent in is
+				# found at once and does not come out.
+				enemy_operative_detection_chance = 1.0
+				enemy_operative_capture_chance_factor = 10.0
+				enemy_operative_recruitment_chance = -1.0
+				enemy_operative_intel_extraction_rate = -1.0
+
+				# Bodies, endlessly.
+				conscription = 0.10
+				conscription_factor = 0.25
+				training_time_factor = -0.9
+				land_reinforce_rate = 0.2
+
+				# The dead do not learn. Three pools were filling, and all three
+				# are shut off here.
+				#
+				# The country pool first: army experience was piling up somewhere
+				# the horde has no use for and no way to spend - it has no doctrine
+				# tree, no template designer and no leaders to train.
+				experience_gain_army_factor = -0.99
+				experience_gain_army = -1
+
+				# Then the divisions themselves - "Division Experience Gain" in the
+				# modifier list. What a player meets is the combat tooltip line
+				# reading "Experience: +25.00%", and 25% is the ceiling:
+				# EXPERIENCE_COMBAT_FACTOR is 0.25 and a division sitting at
+				# experience 1.0 collects the whole of it. The horde climbed there
+				# unaided because it is in combat every hour of the war -
+				# UNIT_EXPERIENCE_PER_COMBAT_HOUR 0.0001 works out to 0.0024 a day,
+				# which takes a cluster from green to elite inside about fifteen
+				# months. By 1941 every horde on the map was swinging at a veteran
+				# bonus. A corpse does not get better at this.
+				experience_gain_army_unit_factor = -0.99
+
+				# This block used to carry experience_loss_factor = -0.9 as well,
+				# which let a horde division hold on to its experience through
+				# casualties that would have stripped anyone else's - the horde was
+				# both earning the bonus and keeping it. Removed, so the vanilla
+				# loss rate applies: whatever a cluster scrapes together is buried
+				# with the bodies, and a save started before this change bleeds
+				# back down to green as the front chews through it instead of
+				# staying elite forever.
+
+				# Nor do the things leading them. The sixty clusters are written at
+				# skill 1 with every stat at the floor, but a commander who is in a
+				# battle every day of the war earns leader experience like anyone
+				# else, spends it on stat points, and at level 3 and above unlocks
+				# the tactics that are gated behind skill. Players were reporting
+				# level 7 clusters counter-attacking their level 9 generals.
+				# experience_gain_factor is "Leader Experience Gain" - the leader's
+				# own pool, not the army one above. -0.99 and not -1.0 for the same
+				# reason as the note further down: an exact -1.0 factor is the
+				# divide-by-zero shape. At a hundredth of the rate a cluster stays at
+				# level 1 for any game that ends in the forties; one that runs to the
+				# nineties might creep up a level, and by then its level buys it
+				# nothing - the tactics are gated on the tag, not on the skill.
+				# See common/combat_tactics.txt and docs/horde-tactics.md.
+				experience_gain_factor = -0.99
+
+				# Nothing digs. Entrenchment is men with shovels picking ground and
+				# improving it over days, and a horde has nobody to do either part.
+				# UNIT_DIGIN_CAP is 5, so -5 puts the ceiling on the floor - vanilla
+				# uses exactly this value for exactly this purpose in
+				# intel_network_state_level_penalty. The speed line is insurance in
+				# case anything ever hands ZOM a max_dig_in of its own; at a
+				# hundredth of the rate the levels never arrive. -0.99 and not -1.0,
+				# for the reason given further down.
+				max_dig_in = -5
+				dig_in_speed_factor = -0.99
+
+				# Nor does anything plan. A planning bonus is staff work - maps,
+				# timings, an order given days before it is carried out - and the
+				# sixty clusters are a bookkeeping device that exists so the AI has
+				# something to attach a front line to. They were collecting up to
+				# 24% for it: PLANNING_MAX is 0.30, the clusters' planning_skill 1
+				# adds another 0.02, and PLANNING_CAP_NO_HQ_SCALING takes 20% back
+				# off the top because there is no deployed HQ behind them.
+				# -0.5 covers the lot with room to spare, and it is the value
+				# vanilla's own defense_in_depth ability uses to trade a division's
+				# whole planning bonus away - the flat form rather than a factor,
+				# so the cap lands on zero instead of on a hundredth of 0.32.
+				# The speed line is the same insurance as the one above it.
+				max_planning = -0.50
+				planning_speed = -0.99
+
+
+				# Nor does it run a shipyard. Infection zeroes a state's dockyards
+				# when the horde comes to own it (zi_state_falls), but a state the
+				# horde takes by fighting stays owned by whoever ran, keeps its
+				# buildings, and the controller gets to use them - which is how
+				# the AI was building convoys and shipping divisions port to port
+				# (117 convoys in March 1942, 116 of them carrying troops). The
+				# weekly set_convoys = 0 in zi_weekly_tick clears what gets built;
+				# this stops it being built. -0.99 and not -1.0, for the reason
+				# given just below: a zero output is a divisor in "days to
+				# complete". At a hundredth, one convoy is a month of a hundred
+				# dockyards, and the wipe takes it first.
+				industrial_capacity_dockyard = -0.99
+
+				# It is not a state. No politics, no advisors, no spies.
+				# NOTE: these must never reach exactly -1.0. A factor of -100%
+				# zeroes a divisor the engine still divides by (intel ratios,
+				# "days until affordable"), which crashes with an integer
+				# divide-by-zero. The weekly tick drains the remainder instead.
+				political_power_gain = -1.9
+				political_power_factor = -0.95
+
+				# Nobody gets to break the horde's cipher. HOI4 lists every
+				# country you are at war with in the cryptology tab and offers no
+				# way to take one off it, so the cipher is put out of reach
+				# instead. The bar measures crypto_strength: a cipher is 12000
+				# plus 4250 per level (NIntelligenceAgency.CRYPTO_BASE_CRYPTO_LEVEL
+				# and CRYPTO_CRYPTO_LEVEL_PER_CRYPTO_UPGRADE), and a fully built
+				# agency puts out about 110 decryption power a day. 999 levels is
+				# 4,257,750 - some 38,000 days - and zi_check_calcutta wipes what
+				# did accumulate every week on top of that. Same modifier category
+				# as the agency upgrades; vanilla puts decryption_power in a
+				# national spirit the same way (FIN_infiltrated_assets).
+				crypto_strength = 999
+			}
+		}
 		nec_idea_the_undead = {
 			allowed_civil_war = {
 				always = yes
@@ -64,12 +310,19 @@ ideas = {
 			picture = RAJ_private_military_complex
 			removal_cost = -1
 			modifier = {
-				attrition = -0.5
+				attrition = -0.9
+				supply_consumption_factor = -0.5
+				out_of_supply_factor = -0.5
+				no_supply_grace = 168
+				supply_combat_penalties_on_core_factor = -0.9
+				winter_attrition_factor = -0.5
+				heat_attrition_factor = -0.5
+				training_time_factor = -0.5
+				land_reinforce_rate = 0.2
 				army_attack_factor = 0.1
-				#army_org_factor = 0.1
-				army_morale_factor = 0.1
+				army_org_factor = 0.25
+				army_morale_factor = 1.0
 				terrain_penalty_reduction = 0.2
-				#supply_consumption_factor = -0.2
 				training_time_army_factor = -0.2
 				max_command_power_mult = 0.25
 				grant_medal_cost_factor = -0.25
