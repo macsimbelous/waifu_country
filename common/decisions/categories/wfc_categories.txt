@@ -127,98 +127,23 @@ wfl_perimetr_category = {
 	}
 }
 
-wfl_gacha_category = {
-	priority = 1
-	allowed = {
-		always = no
-		OR = {
-			original_tag = ACW
-			original_tag = HEN
-			original_tag = MAH
-			original_tag = TRP
-			original_tag = MEH
-			original_tag = MMS
-		}
-	}
-}
-
-wfc_preparation_for_war_category = {
-	priority = 5
-	visible = {
-		any_other_country = {
-			OR = {
-				has_wargoal_against = ROOT
-				is_justifying_wargoal_against = ROOT
-			}
-		}
-	}
-	allowed = {
-		always = no
-		OR = {
-			original_tag = ACW
-			original_tag = HEN
-			original_tag = MAH
-			original_tag = TRP
-			original_tag = MEH
-			original_tag = MMS
-		}
-	}
-}
-
 wfc_budget_category = {
 	priority = 24
 	icon = generic_economy
 	#picture = GFX_wfc_budget_category
 	scripted_gui = wfc_scripted_gui_subsidies
 	visible_when_empty = yes
-	# allowed = {
-	# 	OR = {
-	# 		original_tag = ACW
-	# 		original_tag = HEN
-	# 		original_tag = MAH
-	# 		original_tag = TRP
-	# 		original_tag = MEH
-	# 		original_tag = MMS
-	# 		original_tag = ZMB
-	# 		original_tag = NEC
-	# 	}
-	# }
-}
-
-wfc_construction_phase_category = {
-	priority = 1
-	icon = generic_construction
-	picture = GFX_wfl_economy_category
 	allowed = {
-		#always = no
-		OR = {
-			original_tag = ACW
-			original_tag = HEN
-			original_tag = MAH
-			original_tag = TRP
-			original_tag = MEH
-			original_tag = MMS
-			original_tag = ZMB
-			original_tag = NEC
-		}
-	}
-	visible = {
-		owns_state > 20
-	}
-}
-
-wfc_transfer_of_the_capital_category = {
-	priority = 3
-	allowed = {
-		always = no
-		OR = {
-			original_tag = ACW
-			original_tag = HEN
-			original_tag = MAH
-			original_tag = TRP
-			original_tag = MEH
-			original_tag = MMS
-		}
+	 	OR = {
+	 		original_tag = ACW
+	 		original_tag = HEN
+	 		original_tag = MAH
+	 		original_tag = TRP
+	 		original_tag = MEH
+	 		original_tag = MMS
+	 		original_tag = ZMB
+	 		original_tag = NEC
+	 	}
 	}
 }
 

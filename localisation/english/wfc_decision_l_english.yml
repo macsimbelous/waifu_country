@@ -14,10 +14,6 @@
  wfl_campaigning_for_volunteers_category_desc:0 "Human resources"
  wfl_campaigning_for_volunteers_decision.t:0 "Volunteer campaigning"
 
-#gacha
- wfl_gacha_category:0 "Gacha"
- wfl_gacha_decision.t:0 "Try your luck"
-
 #wfc_integration_category
  wfc_integration_category:0 "[wfc_sl_integration_category]"
  wfc_def_integration_category:0 "Integration"
@@ -50,10 +46,6 @@
 #wfc_world_conquest_category
  wfc_world_conquest_category:0 "Conquest of the world"
  wfc_world_conquest_decision:0 "Conquer §R[From.GetNameDef]§!"
-
-#wfc_preparation_for_war_category
- wfc_preparation_for_war_category:0 "Preparing for a warrior"
- wfc_border_defense:0 "Strengthening the border"
 
 #test
  wfc_test_category: "Test category"
@@ -92,27 +84,6 @@
  wfc_subsidies_to_research_subtract_tt: "[!wfc_subsidies_to_research_subtract_click_enabled]\n[!wfc_subsidies_to_research_subtract_click]"
  wfc_subsidies_to_resources_subtract_tt: "[!wfc_subsidies_to_resources_subtract_click_enabled]\n[!wfc_subsidies_to_resources_subtract_click]"
  wfc_subsidies_to_nuclear_subtract_tt: "[!wfc_subsidies_to_nuclear_subtract_click_enabled]\n[!wfc_subsidies_to_nuclear_subtract_click]"
-
-#wfc_construction_phase_category
-wfc_construction_phase_category:0 "Construction phase"
-wfc_construction_phase_category_desc:0 "These solutions allow you to add buildings to the construction queue for all regions."
-wfc_construction_phase_infrastructure_decision:0 "Add infrastructure"
-wfc_construction_phase_industrial_complex_decision:0 "Add factories"
-wfc_construction_phase_synthetic_refinery_decision:0 "Add refinery"
-wfc_construction_phase_fuel_silo_decision:0 "Add storage fuel"
-wfc_construction_phase_arms_factory_decision:0 "Add military factories"
-wfc_construction_phase_dockyard_decision:0 "Add shipyards"
-wfc_construction_phase_rocket_site_decision:0 "Add rocket bases"
-wfc_construction_phase_nuclear_reactor_decision:0 "Add nuclear reactors"
-wfc_construction_phase_air_base_decision:0 "Add an air base"
-wfc_construction_phase_anti_air_building_decision:0 "Add air defense"
-wfc_construction_phase_radar_station_decision:0 "Add radars"
-wfc_construction_phase_bunker_decision:0 "Add bunkers at the border"
-wfc_construction_phase_coastal_bunker_decision:0 "Add coastal fortifications"
-
-#wfc_transfer_of_the_capital_category
-wfc_transfer_of_the_capital_category: "Transfer of the capital"
-wfc_transfer_of_the_capital_decision: "Move the capital to the §G[FROM.GetName]§! region"
 
 #prospect_for_resources
  wfc_geological_exploration:0 "Geological exploration of its territory"
