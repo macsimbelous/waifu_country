@@ -389,7 +389,7 @@ scripted_gui = {
 			# same as previous one but for b and c
 			wfc_subsidies_to_factory_add_click = {
 				ai_will_do = {
-					base = 1
+					base = 2
 					modifier = {
 						original_tag = NEC
 						add = 1
@@ -401,26 +401,18 @@ scripted_gui = {
 					base = -1
 					modifier = {
 						original_tag = HEN
-						add = 6
+						add = 3
 					}
 				}
 			}
 			wfc_subsidies_to_research_add_click = {
 				ai_will_do = {
 					base = 1
-					modifier = {
-						original_tag = MEH
-						add = 1
-					}
 				}
 			}
 			wfc_subsidies_to_resources_add_click = {
 				ai_will_do = {
 					base = 1
-					modifier = {
-						original_tag = HEN
-						add = 1
-					}
 				}
 			}
 			wfc_subsidies_to_nuclear_add_click = {
@@ -428,11 +420,11 @@ scripted_gui = {
 					base = -1
 					modifier = {
 						original_tag = MEH
-						add = 2
+						add = 3
 					}
 					modifier = {
 						date > 1945.1.1
-						add = 2
+						add = 3
 					}
 				}
 			}
